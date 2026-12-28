@@ -112,8 +112,8 @@
         <karaf-version>4.4.7</karaf-version>
         <cxf-version>3.5.1</cxf-version>
 
-        <osgi-utils-version>1.1.1.20261227_151203_de5a81b5_develop</osgi-utils-version>
-        <karaf-features-version>2.0.2.20261227_090658_5e4dfebd_develop</karaf-features-version>
+        <osgi-utils-version>1.1.1.20261228_084329_eac84d4a_develop</osgi-utils-version>
+        <karaf-features-version>2.0.2.20261227_234101_a1961fe9_develop</karaf-features-version>
         <pax-exam-version>4.13.5</pax-exam-version>
 
 		<!-- Define overridable properties for tycho-surefire-plugin -->
