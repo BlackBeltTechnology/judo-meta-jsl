@@ -106,7 +106,7 @@ judo-meta-jsl/
 - **Spring 6.2.7 / SpEL** — Expression language for template parameter evaluation
 - **Jackson 2.17.2** — JSON processing
 - **SLF4J 2.0.16 / Logback 1.5.12** — Logging
-- **Lombok 1.18.34** — Used in non-Eclipse modules only (Tycho incompatible)
+- **Lombok 1.18.48** — Used in non-Eclipse modules only (Tycho incompatible)
 
 ### Build & Quality
 
