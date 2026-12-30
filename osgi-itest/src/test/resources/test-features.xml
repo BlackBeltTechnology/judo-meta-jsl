@@ -24,7 +24,6 @@
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
 
-    <repository>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/google-features/${karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${karaf-features-version}/xml/features</repository>
@@ -42,12 +41,11 @@
         <feature prerequisite="true">scr</feature>
         <feature>osgi-utils</feature>
         <feature>tinybundles</feature>
-        <feature>cxf-jaxrs</feature>
-        <feature>cxf-jackson</feature>
-        <feature>cxf-rs-description-swagger2</feature>
         <feature>guice</feature>
         <feature>eclipse-xtext</feature>
         <feature>antlr3</feature>
+        <!-- needed by commons-text -->
+        <feature>apache-commons-lang3</feature>
 		<bundle>mvn:org.apache.commons/commons-text/1.9</bundle>
     </feature>
 
