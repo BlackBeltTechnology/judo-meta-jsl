@@ -160,9 +160,9 @@ judo-meta-jsl/
 | File | Purpose |
 |------|---------|
 | `pom.xml` | Root POM defining all modules, dependency versions, and build profiles |
-| `model/src/main/java/.../JslDsl.xtext` | The complete JSL grammar definition (~43KB) |
-| `model/src/main/java/.../validation/JslDslValidator.xtend` | All language validation rules (~99KB) |
-| `model/src/workflow/generateModel.mwe2` | MWE2 workflow for regenerating XText infrastructure |
+| `model/src/main/java/hu/blackbelt/judo/meta/jsl/JslDsl.xtext` | The complete JSL grammar definition (~43KB) |
+| `model/src/main/java/hu/blackbelt/judo/meta/jsl/validation/JslDslValidator.xtend` | All language validation rules (~99KB) |
+| `model/src/main/java/hu/blackbelt/judo/meta/jsl/GenerateJslDsl.mwe2` | MWE2 workflow for regenerating XText infrastructure |
 | `logback-test.xml` | Shared test logging configuration (console appender, INFO level) |
 | `Generate JSL.launch` | Eclipse launcher: regenerate language model |
 | `Launch JSL.launch` | Eclipse launcher: test JSL in Eclipse runtime |
@@ -180,7 +180,7 @@ judo-meta-jsl/
 
 **Regenerating language infrastructure after grammar changes:**
 1. In Eclipse: run `Generate JSL.launch`
-2. Or run MWE2 workflow: `hu.blackbelt.judo.meta.jsl.model project src/workflow/generateModel.mwe2`
+2. Or run MWE2 workflow: `hu.blackbelt.judo.meta.jsl.model project src/main/java/hu/blackbelt/judo/meta/jsl/GenerateJslDsl.mwe2`
 3. Generated code goes to `src/main/xtext-gen/`, `src/main/xtend-gen/`, `model/generated/` — do not edit manually
 
 ## Git Workflow
