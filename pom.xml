@@ -98,7 +98,7 @@
         <judo-epp-common-version>4.35.0.20261229_164211_1e27518b_develop</judo-epp-common-version>
         <judo-misc-p2-version>1.0.1.20261229_164203_9eae435f_develop</judo-misc-p2-version>
         <judo-jsl-tmbundle-version>1.0.0.20261208_191835_14504819_develop</judo-jsl-tmbundle-version>
-        <judo-generator-commons-version>1.0.0.20261229_164341_1087ea8f_develop</judo-generator-commons-version>
+        <judo-generator-commons-version>1.0.0.20261231_093321_9d3450ca_develop</judo-generator-commons-version>
         <judo-version-updater-maven-plugin-version>1.0.0.20261229_164323_bc5f5ced_develop</judo-version-updater-maven-plugin-version>
 
         <xtext-version>2.39.0</xtext-version>
@@ -110,11 +110,11 @@
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
 		
         <!-- Pax exam dependencies -->
-        <karaf-version>4.4.7</karaf-version>
-        <cxf-version>3.5.1</cxf-version>
+        <karaf-version>4.5.1</karaf-version>
+        <cxf-version>4.2.5</cxf-version>
 
-        <osgi-utils-version>1.1.1.20261228_151105_bdf43498_develop</osgi-utils-version>
-        <karaf-features-version>2.0.2.20261227_234101_a1961fe9_develop</karaf-features-version>
+        <osgi-utils-version>1.1.1.20261231_221523_0816c6df_develop</osgi-utils-version>
+        <karaf-features-version>3.0.0.20261231_215728_de61ea01_develop</karaf-features-version>
         <pax-exam-version>4.13.5</pax-exam-version>
 
 		<!-- Define overridable properties for tycho-surefire-plugin -->

@@ -114,7 +114,7 @@ judo-meta-jsl/
 - **Tycho 4.0.13** — Maven-Eclipse bridge for OSGi/plugin builds
 - **Surefire 3.5.1** — Test runner
 - **JUnit 5.9.1** (Jupiter + Vintage engines)
-- **Apache Karaf 4.4.7 / Pax Exam** — OSGi integration testing
+- **Apache Karaf 4.5.1 / Pax Exam** — OSGi integration testing
 - **Google Guice 5.1.0** — Dependency injection (XText runtime)
 
 ## Build Commands
