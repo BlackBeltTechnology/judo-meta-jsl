@@ -5,7 +5,7 @@ JUnit and Xtend tests of the JSL parser, validator, type info and model loader. 
 | File | Purpose |
 | --- | --- |
 | `ActionTests.xtend` | Transfer action declarations: one `assertNoErrors` test (`testActionOk`) and one non-static action test with an `assertError` on `transferActionDeclaration`. |
-| `ActorTests.xtend` | Actor declaration: one test `testActorOk` that parses `model Test;` and asserts no errors. Covers the valid case only. |
+| `ActorTests.xtend` | Actor declaration: one test `testActorOk` that parses a `model Test;` source with an entity, a transfer and an actor (claim, realm, guard, identity) and asserts no errors. Covers the valid case only. |
 | `AnnotationTests.xtend` | Annotation declarations and marks: `testAnnotationOk` expects no errors; `testCyclicAnnotation`, `testAnnotationArgument`, `testAnnotationArgumentDuplicate` and `testAnnotationInvalid` expect errors. `ANNOTATION_CYCLE` is asserted twice. |
 | `AssociationTests.xtend` | Opposite relations: valid and invalid `opposite` names, missing back reference and an already defined name. Helpers `assertOppositeMismatchError`, `assertOppositeLinkingError` and `assertDuplicateNameError` are used. |
 | `CRUDTests.xtend` | Transfer and actor CRUD declarations: `testTransferCrudOk` and `testActorCrudOk` assert no errors. `testTransferCrudOnUnmappedError` is the only error check and asserts `TYPE_MISMATCH`. |
@@ -17,7 +17,7 @@ JUnit and Xtend tests of the JSL parser, validator, type info and model loader. 
 | `EnumDeclarationTests.xtend` | Enum declarations: literal naming, ordinals and their maximum, ordinals with operators, missing member, case-insensitive and ordinal collisions, default type mismatch. One test is disabled with `JNG-4597` at line 116 (`TC003`). |
 | `FunctionDeclarationTests.xtend` | Invalid function and lambda declarations: `testInvalidFunctionDeclaration` and `testInvalidLambdaDeclaration` each assert `INVALID_DECLARATION` on `named`. |
 | `IdEscapingTests.xtend` | Backtick-escaped reserved words as names: field, entity and model named `entity`, plus an abstract entity `E`. Six `assertNoErrors` checks on models with and without aliases. |
-| `ImportTests.xtend` | Model import rules: simple and qualified names, aliases, illegal and empty import names, class hierarchy cycles and datatype references. Largest import suite: 28 `assertNoErrors`, 1 `assertSyntaxError`, 3 linking errors. |
+| `ImportTests.xtend` | Model import rules: simple and qualified names, aliases, illegal and empty import names, class hierarchy cycles and datatype references. 25 `assertNoErrors`, 1 `assertSyntaxError`, 2 linking errors. |
 | `IndexTests.xtend` | Export of models and entities: `testSimpleModelExport` and `testEntityExport` check names through `assertExportedEObjectDescriptions`. Only positive checks; no error case. |
 | `InstanceQueryTests.xtend` | Instance queries with constant defaults, with several parameters and with primitive return types. Test names keep the typo `Instace`. Three `assertNoErrors`; no error-case test. |
 | `JslDslDefaultPlantumlDiagramTest.java` | Builds model `SalesModel` from `src/test/resources/salesModel1.jsl` and `salesModel2.jsl`, and writes two `.plantuml` files under `target/test-classes`. Only asserts the model name; the generated files are not compared. |
@@ -25,7 +25,7 @@ JUnit and Xtend tests of the JSL parser, validator, type info and model loader. 
 | `JslDslModelLoaderTest.java` | Loads `src/test/resources/test.jsl.xmi` by a relative path and logs every object. No assertion; its `@Requirement` holds only `//TODO: JNG-4412`. |
 | `JslDslParserTest.java` | `JslParser` entry points: load from file, stream and string, with and without a model name, using inline `TEST_MODEL` and `TEST_MODEL2`. Sixteen tests; `assertThrows` is used once. |
 | `JudoTypesTests.xtend` | One test, `testJudoTypesImport`, which asserts no errors for an import of the judo types. Nothing else in the file. |
-| `ModifiersTests.xtend` | Field, transfer and action modifiers: min-size, max-size, precision, scale, width, abstract fields, choice fields and events. Seventeen error checks, seven of them `INVALID_DECLARATION`. Test `testAbstarctField` keeps the misspelling. |
+| `ModifiersTests.xtend` | Field, transfer and action modifiers: min-size, max-size, precision, scale, width, abstract fields, choice fields and events. Sixteen error checks, seven of them `INVALID_DECLARATION`. Test `testAbstarctField` keeps the misspelling. |
 | `NameDuplicationDetectionTests.xtend` | Duplicate names: members, inherited members, declarations and names that differ only in case. Every test asserts an error: `DUPLICATE_MEMBER_NAME`, `INHERITED_MEMBER_NAME_COLLISION` and duplicate declaration names. Test name keeps the spelling `Collosion`. |
 | `NamedTests.xtend` | Java bean naming rules (`TC021`) for models, types, enum literals, entity members, identifiers, relations, derived members and queries. 33 `assertFirstLowSecondUpperNamedError` checks. `testNamingOfModel` is disabled with `JNG-4678`. |
 | `OppositeAddTests.xtend` | Generated opposite adds: simple, multi-cardinality, inherited and imported navigation, and a single required case. Seven `assertNoErrors`; one error check on `entityRelationOppositeReferenced`. |
@@ -33,4 +33,4 @@ JUnit and Xtend tests of the JSL parser, validator, type info and model loader. 
 | `PrimitiveDefaultValuesTests.xtend` | Default values of primitive fields and identifiers. Seven `TYPE_MISMATCH` checks for bool, string, integer, decimal, date, time and timestamp; one `assertNoErrors`. |
 | `StaticQueryTests.xtend` | Static queries with constant defaults, expression defaults, no parameters and defaults. Tests at lines 154 and 375 are disabled with `JNG-4566`. The `@Disabled("JNG-4566")` at line 279 is commented out, so that test runs. |
 | `TransferTests.xtend` | Transfer declarations: mapped and unmapped reads, relations, opposite reads and maps, identifier mapping, duplicate fields and mappings, and create, update and delete. Twenty-two error checks; eight `assertNoErrors`. |
-| `TypeInfoTests.xtend` | Checks `TypeInfo.getTargetType` results for fields, relations and functions (string, date, time, numeric, lambda, query) after `fromModel`. Largest file: 157 `assertEquals`, 27 tests, no error-case test. |
+| `TypeInfoTests.xtend` | Checks `TypeInfo.getTargetType` results for fields, relations and functions (string, date, time, numeric, lambda, query) after `fromModel`. Largest file: 154 `assertEquals` calls, 27 tests, no error-case test. |

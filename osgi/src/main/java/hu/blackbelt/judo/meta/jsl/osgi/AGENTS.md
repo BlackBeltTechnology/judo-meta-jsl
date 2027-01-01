@@ -1,6 +1,6 @@
 # AGENTS.md — `osgi/src/main/java/hu/blackbelt/judo/meta/jsl/osgi`
 
-OSGi declarative-services component that loads JSL models from bundles listed in the `JslDsl-Models` manifest header.
+OSGi declarative-services component that loads JSL models from bundles that carry the `JslDsl-Models` manifest header.
 
 | File | Purpose |
 | --- | --- |
