@@ -160,9 +160,6 @@ judo-meta-jsl/
 | File | Purpose |
 |------|---------|
 | `pom.xml` | Root POM defining all modules, dependency versions, and build profiles |
-| `model/src/main/java/hu/blackbelt/judo/meta/jsl/JslDsl.xtext` | The complete JSL grammar definition (~43KB) |
-| `model/src/main/java/hu/blackbelt/judo/meta/jsl/validation/JslDslValidator.xtend` | All language validation rules (~99KB) |
-| `model/src/main/java/hu/blackbelt/judo/meta/jsl/GenerateJslDsl.mwe2` | MWE2 workflow for regenerating XText infrastructure |
 | `logback-test.xml` | Shared test logging configuration (console appender, INFO level) |
 | `Generate JSL.launch` | Eclipse launcher: regenerate language model |
 | `Launch JSL.launch` | Eclipse launcher: test JSL in Eclipse runtime |
