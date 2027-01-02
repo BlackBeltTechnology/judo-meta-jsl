@@ -1,0 +1,26 @@
+[
+  {
+    "path": "generator-engine/src/test/resources/base/test1",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "generator-engine/src/test/resources/override/test1",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "generator-maven-plugin-test/src/test/resources/base/test1",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "generator-maven-plugin-test/src/test/resources/override/test1",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "model-test/src/test/resources",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "server-web/src/client/public",
+    "reason": "Shipped as it is, a file here would become part of the product: public web content"
+  }
+]

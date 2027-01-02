@@ -1,0 +1,36 @@
+# AGENTS.md — `model-test/src/test/java/hu/blackbelt/judo/meta/jsl/runtime`
+
+JUnit and Xtend tests of the JSL parser, validator, type info and model loader. Most tests are Xtend files using `ParseHelper`, `assertNoErrors` and error helpers; the four `.java` files cover loading, the injector and PlantUML output.
+
+| File | Purpose |
+| --- | --- |
+| `ActionTests.xtend` | Transfer action declarations: one `assertNoErrors` test (`testActionOk`) and one non-static action test with an `assertError` on `transferActionDeclaration`. |
+| `ActorTests.xtend` | Actor declaration: one test `testActorOk` that parses a `model Test;` source with an entity, a transfer and an actor (claim, realm, guard, identity) and asserts no errors. Covers the valid case only. |
+| `AnnotationTests.xtend` | Annotation declarations and marks: `testAnnotationOk` expects no errors; `testCyclicAnnotation`, `testAnnotationArgument`, `testAnnotationArgumentDuplicate` and `testAnnotationInvalid` expect errors. `ANNOTATION_CYCLE` is asserted twice. |
+| `AssociationTests.xtend` | Opposite relations: valid and invalid `opposite` names, missing back reference and an already defined name. Helpers `assertOppositeMismatchError`, `assertOppositeLinkingError` and `assertDuplicateNameError` are used. |
+| `CRUDTests.xtend` | Transfer and actor CRUD declarations: `testTransferCrudOk` and `testActorCrudOk` assert no errors. `testTransferCrudOnUnmappedError` is the only error check and asserts `TYPE_MISMATCH`. |
+| `CommentTests.xtend` | Comment syntax: multiline `/* */` and single-line `//` comments, at file start and around commented-out JSL. Uses `assertTrue`, `assertFalse` and `assertNoErrors`; has no error-case test. |
+| `CyclicExpressionTests.xtend` | Cyclic expression detection: `testSelfDerived` and `testComplexCycle` assert `EXPRESSION_CYCLE` on entity members and a query. All six checks are error checks; there is no valid case. |
+| `CyclicInheritenceTests.xtend` | Inheritance cycles: `assertInheritenceCycleError` is used four times and `INHERITENCE_CYCLE` once, in the helper. `testInheritedDuplicateMemberNameValid` has a three-entity cycle (A, B, C) and asserts three cycle errors; despite its name, it is not a valid case. The misspelling `Inheritence` is the file's own. |
+| `EagerModifierTests.xtend` | `eager` modifier on primitive fields, relations and transfer relations. Three `eagerModifier` checks assert `INVALID_DECLARATION`; one `assertNoErrors`. |
+| `EntityMemberDeclarationTests.xtend` | Entity member rules: `self` in defaults, duplicate inherited members, member name length, required many-fields and relations, query parameters and identifier scale. `SELF_NOT_ALLOWED` is asserted twice. |
+| `EnumDeclarationTests.xtend` | Enum declarations: literal naming, ordinals and their maximum, ordinals with operators, missing member, case-insensitive and ordinal collisions, default type mismatch. One test is disabled with `JNG-4597` at line 116 (`TC003`). |
+| `FunctionDeclarationTests.xtend` | Invalid function and lambda declarations: `testInvalidFunctionDeclaration` and `testInvalidLambdaDeclaration` each assert `INVALID_DECLARATION` on `named`. |
+| `IdEscapingTests.xtend` | Backtick-escaped reserved words as names: field, entity and model named `entity`, plus an abstract entity `E`. Six `assertNoErrors` checks on models with and without aliases. |
+| `ImportTests.xtend` | Model import rules: simple and qualified names, aliases, illegal and empty import names, class hierarchy cycles and datatype references. 25 `assertNoErrors`, 1 `assertSyntaxError`, 2 linking errors. |
+| `IndexTests.xtend` | Export of models and entities: `testSimpleModelExport` and `testEntityExport` check names through `assertExportedEObjectDescriptions`. Only positive checks; no error case. |
+| `InstanceQueryTests.xtend` | Instance queries with constant defaults, with several parameters and with primitive return types. Test names keep the typo `Instace`. Three `assertNoErrors`; no error-case test. |
+| `JslDslDefaultPlantumlDiagramTest.java` | Builds model `SalesModel` from `src/test/resources/salesModel1.jsl` and `salesModel2.jsl`, and writes two `.plantuml` files under `target/test-classes`. Only asserts the model name; the generated files are not compared. |
+| `JslDslInjectorProvider.java` | Creates the Guice injector for the JSL language used by the Xtend tests. `setupRegistry` and `restoreRegistry` save and restore global EMF registry state around each test. |
+| `JslDslModelLoaderTest.java` | Loads `src/test/resources/test.jsl.xmi` by a relative path and logs every object. No assertion; its `@Requirement` holds only `//TODO: JNG-4412`. |
+| `JslDslParserTest.java` | `JslParser` entry points: load from file, stream and string, with and without a model name, using inline `TEST_MODEL` and `TEST_MODEL2`. Sixteen tests; `assertThrows` is used once. |
+| `JudoTypesTests.xtend` | One test, `testJudoTypesImport`, which asserts no errors for an import of the judo types. Nothing else in the file. |
+| `ModifiersTests.xtend` | Field, transfer and action modifiers: min-size, max-size, precision, scale, width, abstract fields, choice fields and events. Sixteen error checks, seven of them `INVALID_DECLARATION`. Test `testAbstarctField` keeps the misspelling. |
+| `NameDuplicationDetectionTests.xtend` | Duplicate names: members, inherited members, declarations and names that differ only in case. Every test asserts an error: `DUPLICATE_MEMBER_NAME`, `INHERITED_MEMBER_NAME_COLLISION` and duplicate declaration names. Test name keeps the spelling `Collosion`. |
+| `NamedTests.xtend` | Java bean naming rules (`TC021`) for models, types, enum literals, entity members, identifiers, relations, derived members and queries. 33 `assertFirstLowSecondUpperNamedError` checks. `testNamingOfModel` is disabled with `JNG-4678`. |
+| `OppositeAddTests.xtend` | Generated opposite adds: simple, multi-cardinality, inherited and imported navigation, and a single required case. Seven `assertNoErrors`; one error check on `entityRelationOppositeReferenced`. |
+| `ParameterTests.xtend` | Function and query parameters: duplicate and missing required parameters, type mismatch, invalid lambda and `self` in a lambda. Five error checks: `DUPLICATE_PARAMETER`, `MISSING_REQUIRED_PARAMETER`, `TYPE_MISMATCH`, `INVALID_LAMBDA_EXPRESSION`, `SELF_NOT_ALLOWED`. |
+| `PrimitiveDefaultValuesTests.xtend` | Default values of primitive fields and identifiers. Seven `TYPE_MISMATCH` checks for bool, string, integer, decimal, date, time and timestamp; one `assertNoErrors`. |
+| `StaticQueryTests.xtend` | Static queries with constant defaults, expression defaults, no parameters and defaults. Tests at lines 154 and 375 are disabled with `JNG-4566`. The `@Disabled("JNG-4566")` at line 279 is commented out, so that test runs. |
+| `TransferTests.xtend` | Transfer declarations: mapped and unmapped reads, relations, opposite reads and maps, identifier mapping, duplicate fields and mappings, and create, update and delete. Twenty-two error checks; eight `assertNoErrors`. |
+| `TypeInfoTests.xtend` | Checks `TypeInfo.getTargetType` results for fields, relations and functions (string, date, time, numeric, lambda, query) after `fromModel`. Largest file: 154 `assertEquals` calls, 27 tests, no error-case test. |

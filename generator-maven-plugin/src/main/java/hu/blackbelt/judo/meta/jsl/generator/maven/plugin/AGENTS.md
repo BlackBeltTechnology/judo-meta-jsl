@@ -1,0 +1,15 @@
+# AGENTS.md — `generator-maven-plugin/src/main/java/hu/blackbelt/judo/meta/jsl/generator/maven/plugin`
+
+Maven mojos of the JSL generator (`create`, `generate`, `clean`, `checksum`, `resetChecksum`, `synchronizeGitignore`) and their shared base class and resolver.
+
+| File | Purpose |
+| --- | --- |
+| `AbstractJslDslProjectMojo.java` | Abstract base of all mojos. `execute()` loads JSL from `sources`/`scanSources`, requires exactly one effective model, runs `checkErrors`, saves `<name>-jsl.model` to `srcModelTarget`; with `jslModel` set it loads that model and skips these steps. Then calls `performExecutionOnJslDslParameters`. The several-models message joins names with no separator. |
+| `ArtifactResolver.java` | `@Builder` resolver of `mvn:` URLs and local paths. `getArtifact` only warns on a missing local path; `!sub` extracts that exact entry (jar, zip, tgz, tar.gz, bz2, tar.bzip2). `getResolvedTemplateDirectory` throws on a missing path and extracts the `!` prefix from jar/zip only, stripping a leading `/`. Their `IOException` catches read the still-null `fileFromArchive`. |
+| `JslDslCreateMojo.java` | Mojo `create` (`requiresProject = false`): writes `<modelName>.jsl` into `modelDirectory`, applies `versionProperties` to `uris` and template variables, then runs base `execute()`, which leads to `generateToDirectory` if `uriMap` is non-empty. `provideUriMap` resolves each non-blank `uris` entry as a template directory. Calls `sources.clear()` on the inherited list. |
+| `JslDslProjectCalculateChecksumMojo.java` | Mojo `checksum` (`GENERATE_RESOURCES`): calls `recalculateChecksumForDirectory` on `destination`, default `${project.basedir}`. `provideUriMap` returns `null`, so no template URIs are loaded. |
+| `JslDslProjectCleanMojo.java` | Mojo `clean` (`CLEAN`): passes the builder to `cleanGeneratedFromChecksumInDirectory`. `destination` defaults to `${project.basedir}`. `provideUriMap` returns `null`. |
+| `JslDslProjectGenerateMojo.java` | Mojo `generate` (`GENERATE_RESOURCES`): builds template variables in `variablePrecedence` order from project properties, `templateParameters`, `parameterFiles`, and environment. The `systemVariables` branch reads `System.getenv()`. Default list names `systemProperties`, which has no branch, so system properties are never read. |
+| `JslDslProjectResetChecksumMojo.java` | Mojo `resetChecksum` (`CLEAN`): calls `resetChecksumsInDirectory` on `destination`. `provideUriMap` returns `null`, so no template URIs are loaded. |
+| `JslDslProjectSynchronizeGitignoreMojo.java` | Mojo `synchronizeGitignore` (`PROCESS_RESOURCES`): calls `synchronizeGitignoreInDirectory` with `ignoredFiles` on `destination`. `ignoredFiles` has an empty default. `provideUriMap` returns `null`. |
+| `ResourceList.java` | Classpath scanner `getResources(Log, Set<URL>, Pattern)`: lists regex matches in `file:` directories and in regular files opened as ZIP/JAR. Non-`file` or missing URLs are logged and skipped. A regular file that is not a valid ZIP, such as a single `.jsl`, throws `Error`; `listFiles()` is not null-checked. |
